@@ -1,0 +1,222 @@
+Rotate String(796)
+--------------------
+bruteforce
+------------
+class Solution {
+    public boolean rotateString(String s, String goal) {
+        int n = s.length();
+       
+
+        for(int i = 0 ; i < n ; i++){
+            String rotated = s.substring(i)+s.substring(0,i);
+            if(rotated.equals(goal)){
+                return true;
+            }
+         }
+        return false;
+    }
+}
+(it has time complexity of O(n^2) because of the equals func)
+
+optimal approach
+-------------------
+class Solution {
+    public boolean rotateString(String s, String goal) {
+           String str = s+s;
+           if(s.length() != goal.length()){
+            return false;
+           } 
+           if(str.contains(goal)){
+            return true;
+           }
+           return false;
+    }
+}
+
+Is Subsequence(392)
+======================
+bruteforce
+------------
+class Solution {
+    public boolean isSubsequence(String s, String t) {
+        int count = 0;
+        for (int i = 0 ; i< s.length();i++){
+            for(int j = 0; j< t.length();j++){
+                if(s.charAt(i)==t.charAt(j)){
+                    count++;
+                }
+            }if(count == s.length()){
+                return true;
+            }
+        }
+        return false;
+    }
+}
+
+Optimal Approach
+----------------
+class Solution {
+    public boolean isSubsequence(String s, String t) {
+        int first = 0;
+        int second = 0;
+
+        while(first < s.length() && second < t.length()){
+            if(s.charAt(first) == t.charAt(second)){
+                first++;
+            }
+            second++;
+        }
+         return first == s.length();
+    }
+}
+
+
+
+Linked List
+==============
+1 Reversed linked list(206)
+-----------------------------
+class Solution {
+    public ListNode reverseList(ListNode head) {
+        ListNode prev = null;
+        ListNode curr = head;
+
+        while( curr != null){
+            ListNode next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+        return prev;
+    }
+
+2 Middle of the linked list(876)
+==================================
+class Solution {
+    public ListNode reverseList(ListNode head) {
+        ListNode prev = null;
+        ListNode curr = head;
+
+        while( curr != null){
+            ListNode next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+        return prev;
+    }
+
+3 Linked list Cycle 1 (141)
+---------------------------
+public class Solution {
+    public boolean hasCycle(ListNode head) {
+        ListNode slow = head;
+        ListNode fast = head;
+
+        while ( fast != null && fast.next != null){
+            fast = fast.next.next;
+            slow = slow.next;
+            if(slow == fast ){
+                return true;
+            }
+        }
+        return false;
+    }
+}
+
+4 Linked list cycle 2(142)
+---------------------------
+public class Solution {
+    public ListNode detectCycle(ListNode head) {
+        ListNode slow= head;
+        ListNode fast = head;
+
+        while (fast != null && fast.next != null){
+            slow = slow.next;
+            fast = fast.next.next;
+
+            if(slow == fast ){
+                slow = head;
+
+                while(fast != slow){
+                    slow = slow.next;
+                    fast = fast.next;
+                }
+                return slow;
+            }
+        } 
+        return null; 
+    }
+}
+
+5 Delete the middle node of linked list(2095)
+------------------------------------------------
+lass Solution {
+    public ListNode deleteMiddle(ListNode head) {
+        ListNode slow = head;
+        ListNode fast = head;
+        ListNode prev = null;
+        if(head == null || head.next == null){
+            return null;
+        }
+
+        while(fast != null && fast.next !=null){
+            prev = slow;
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        prev.next = slow.next;
+        
+        return head;
+    }
+}
+
+6 remove duplicates from lisrt
+-------------------------------
+class Solution {
+    public ListNode deleteDuplicates(ListNode head) {
+        ListNode curr = head;
+        
+        while(curr != null && curr.next != null){
+            if(curr.val == curr.next.val){
+                curr.next = curr.next.next;
+            }else{
+                curr = curr.next;
+            }
+        }
+        return head;
+    }
+}
+
+7 Intersection of two linked ist(160)
+--------------------------------------
+public class Solution {
+    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+        ListNode curr1 = headA;
+        ListNode curr2 = headB;
+
+        if(headA == null || headB == null){
+            return null;
+        }
+
+        while(curr1 != curr2){
+            if(curr1 == null){
+                curr1 = headB;
+            }else{
+                curr1 = curr1.next;
+            }
+            if(curr2 == null){
+                curr2 = headA;
+            }else{
+                curr2 = curr2.next;
+            }
+        }
+        return curr1;
+        
+    }
+}
+
+
+
+
+
